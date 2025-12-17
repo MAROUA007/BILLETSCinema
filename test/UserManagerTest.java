@@ -4,10 +4,11 @@ import com.cinema.UserManager;
  * UserManagerTest
  * Test - Membre 2
  */
+// voir si on garde ça
 public class UserManagerTest {
     // TODO: ajouter attributs et méthodes
     public static void main(String[] args) {
-        System.out.println("🧪 TEST USERMANAGER SIMPLE");
+        System.out.println(" TEST USERMANAGER SIMPLE"); // 1user
         System.out.println("==========================\n");
 
         // 1. Récupérer l'instance

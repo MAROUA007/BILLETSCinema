@@ -8,7 +8,7 @@ import com.cinema.Utilisateur;
  * Permet d'implémenter différents algorithmes de paiement
  */
 public interface PaymentStrategy {
-    // TODO: ajouter attributs et méthodes
+    //!!!!!!!!!!!! a revoir !!!!!!!!!!!!!!!!!!!!
     /**
      * Effectue un paiement avec la stratégie choisie
      * @param montant Montant à payer

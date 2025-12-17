@@ -109,5 +109,5 @@ public class Transaction {
 
 
 
-    // TODO: ajouter attributs et méthodes
+
 }

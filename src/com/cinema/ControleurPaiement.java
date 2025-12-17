@@ -9,6 +9,7 @@ import java.util.List;
  * ControleurPaiement
  * Membre 3 - Contrôleur
  */
+// a revoir
 public class ControleurPaiement {
     // TODO: ajouter attributs et méthodes
     private List<PaymentStrategy> strategiesDisponibles;
@@ -46,11 +47,11 @@ public class ControleurPaiement {
         for (PaymentStrategy strategie : strategiesDisponibles) {
             if (strategie.getNomMode().equalsIgnoreCase(nomStrategie) && strategie.estDisponible()) {
                 strategieCourante = strategie;
-                System.out.println("✅ Stratégie changée: " + strategie.getNomMode());
+                System.out.println(" Stratégie changée: " + strategie.getNomMode());
                 return true;
             }
         }
-        System.out.println("❌ Stratégie non disponible: " + nomStrategie);
+        System.out.println(" Stratégie non disponible: " + nomStrategie);
         return false;
     }
 
@@ -123,11 +124,11 @@ public class ControleurPaiement {
         for (Transaction transaction : historiqueTransactions) {
             if (transaction.getId().equals(transactionId) && transaction.isEstReussie()) {
                 transaction.annuler();
-                System.out.println("✅ Transaction " + transactionId + " annulée");
+                System.out.println(" Transaction " + transactionId + " annulée");
                 return true;
             }
         }
-        System.out.println("❌ Transaction non trouvée ou déjà annulée");
+        System.out.println(" Transaction non trouvée ou déjà annulée");
         return false;
     }
 
@@ -165,9 +166,9 @@ public class ControleurPaiement {
         }
 
         System.out.println("Transactions réussies: " + reussies);
-        System.out.println("Montant total: " + String.format("%.2f", totalMontant) + "€");
-        System.out.println("Frais totaux: " + String.format("%.2f", totalFrais) + "€");
-        System.out.println("Total encaissé: " + String.format("%.2f", (totalMontant + totalFrais)) + "€");
+        System.out.println("Montant total: " + String.format("%.2f", totalMontant) + "DA");
+        System.out.println("Frais totaux: " + String.format("%.2f", totalFrais) + "DA");
+        System.out.println("Total encaissé: " + String.format("%.2f", (totalMontant + totalFrais)) + "DA");
     }
 
     // === MÉTHODE DE TEST ===

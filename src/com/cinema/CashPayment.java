@@ -7,6 +7,7 @@ import com.cinema.Utilisateur;
  * CashPayment
  * Membre 3
  */
+//done
 public class CashPayment implements PaymentStrategy {
     private static final double FRAIS_ESPECES = 0.0;
     private static final String NOM_MODE = "ESPECES";

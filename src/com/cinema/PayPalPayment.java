@@ -5,6 +5,7 @@ import com.cinema.Utilisateur;
  * PayPalPayment
  * Membre 3
  */
+// !!!!!!!!!!!! voir si on garde cette classe !!!!!!!!!!
 public class PayPalPayment implements PaymentStrategy {
     // TODO: ajouter attributs et méthodes
     private static final double FRAIS_PAYPAL = 0.03; // 3% de frais

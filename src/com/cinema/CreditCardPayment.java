@@ -6,6 +6,7 @@ import com.cinema.Utilisateur;
  * Implémentation de PaymentStrategy pour le paiement par carte de crédit
  * Membre 3
  */
+//done
 public class CreditCardPayment implements PaymentStrategy {
 
     private static final double FRAIS_CARTE = 0.02; // 2 % de frais supplémentaires sur le montant
