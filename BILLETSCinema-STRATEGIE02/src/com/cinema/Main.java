@@ -1,10 +1,18 @@
 package com.cinema;
 
+import com.cinema.Composition.SingleTicket;
+import com.cinema.Controleur.*;
+import com.cinema.Modele.*;
+import com.cinema.Vue.VueFilm;
+import com.cinema.Vue.VueNotification;
+import com.cinema.Vue.VuePaiement;
+import com.cinema.Vue.VueUtilisateur;
+
 import java.util.Scanner;
 
 /**
  * Application principale du système de gestion de cinéma
- * Point d'entrée unique - Coordonne tous les composants
+ *
  */
 public class Main {
 
@@ -30,9 +38,9 @@ public class Main {
     private static String utilisateurCourantId = "USER001"; // Pour les tests
 
     public static void main(String[] args) {
-        System.out.println("🎬 ========================================");
-        System.out.println("🎬   SYSTEME DE GESTION DE CINEMA       ");
-        System.out.println("🎬 ========================================");
+        System.out.println("=======================================");
+        System.out.println("  SYSTEME DE GESTION DE CINEMA       ");
+        System.out.println(" ========================================");
 
         // Initialiser tous les composants
         initialiserSysteme();
@@ -69,10 +77,10 @@ public class Main {
             // Initialiser les données de test
             initialiserDonneesTest();
 
-            System.out.println("✅ Système initialisé avec succès !");
+            System.out.println(" Système initialisé avec succès !");
 
         } catch (Exception e) {
-            System.out.println("❌ Erreur lors de l'initialisation : " + e.getMessage());
+            System.out.println(" Erreur lors de l'initialisation : " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -81,7 +89,7 @@ public class Main {
      * Initialise des données de test pour démonstration
      */
     private static void initialiserDonneesTest() {
-        System.out.println("\n📊 Chargement des données de test...");
+        System.out.println("\n Chargement des données de test...");
 
         // Créer des utilisateurs de test
         Utilisateur user1 = new Utilisateur("USER001", "Ali Ben", "ali@cinema.com", "pass123", new Profil("P1", "Standard", 0));
@@ -119,29 +127,29 @@ public class Main {
             System.out.println("\n╔══════════════════════════════════════════════════════════════╗");
             System.out.println("║                 MENU PRINCIPAL - CINÉMA                    ║");
             System.out.println("╠══════════════════════════════════════════════════════════════╣");
-            System.out.println("║  🎬  GESTION DES FILMS ET SÉANCES                          ║");
-            System.out.println("║  1. 📋 Afficher tous les films                             ║");
-            System.out.println("║  2. 🔍 Rechercher un film                                  ║");
-            System.out.println("║  3. ➕ Ajouter un nouveau film                             ║");
-            System.out.println("║  4. 📅 Afficher les séances                                ║");
+            System.out.println("║   GESTION DES FILMS ET SÉANCES                          ║");
+            System.out.println("║  1.  Afficher tous les films                             ║");
+            System.out.println("║  2.  Rechercher un film                                  ║");
+            System.out.println("║  3.  Ajouter un nouveau film                             ║");
+            System.out.println("║  4.  Afficher les séances                                ║");
             System.out.println("║                                                              ║");
-            System.out.println("║  🎟️  RÉSERVATIONS ET BILLETS                               ║");
-            System.out.println("║  5. 🎫 Créer une réservation                               ║");
-            System.out.println("║  6. 📋 Mes réservations                                    ║");
-            System.out.println("║  7. 💳 Système de paiement                                 ║");
-            System.out.println("║  8. 💰 Gestion des tarifs                                   ║");
+            System.out.println("║    RÉSERVATIONS ET BILLETS                               ║");
+            System.out.println("║  5.  Créer une réservation                               ║");
+            System.out.println("║  6.  Mes réservations                                    ║");
+            System.out.println("║  7.  Système de paiement                                 ║");
+            System.out.println("║  8.  Gestion des tarifs                                   ║");
             System.out.println("║                                                              ║");
-            System.out.println("║  👤  GESTION UTILISATEURS                                  ║");
-            System.out.println("║  9. 👤 Gestion des utilisateurs                            ║");
-            System.out.println("║  10. 🔔 Notifications (" + getNombreNotificationsNonLues() + " non lues)      ║");
+            System.out.println("║   GESTION UTILISATEURS                                  ║");
+            System.out.println("║  9.  Gestion des utilisateurs                            ║");
+            System.out.println("║  10.  Notifications (" + getNombreNotificationsNonLues() + " non lues)      ║");
             System.out.println("║                                                              ║");
-            System.out.println("║  ⚙️  SYSTÈME ET ADMINISTRATION                             ║");
-            System.out.println("║  11. 📊 Statistiques du système                            ║");
-            System.out.println("║  12. 🧪 Tester tous les modules                            ║");
-            System.out.println("║  13. 💾 Sauvegarder les données                            ║");
-            System.out.println("║  0. 🚪 Quitter                                             ║");
+            System.out.println("║    SYSTÈME ET ADMINISTRATION                             ║");
+            System.out.println("║  11.  Statistiques du système                            ║");
+            System.out.println("║  12.  Tester tous les modules                            ║");
+            System.out.println("║  13.  Sauvegarder les données                            ║");
+            System.out.println("║  0.  Quitter                                             ║");
             System.out.println("╚══════════════════════════════════════════════════════════════╝");
-            System.out.print("\n👉 Votre choix : ");
+            System.out.print("\n Votre choix : ");
 
             try {
                 int choix = Integer.parseInt(scanner.nextLine());
@@ -162,13 +170,13 @@ public class Main {
                     case 13: sauvegarderDonnees(); break;
                     case 0:
                         quitter = true;
-                        System.out.println("\n👋 Merci d'avoir utilisé notre système de cinéma !");
+                        System.out.println("\n Merci d'avoir utilisé notre système de cinéma ");
                         break;
                     default:
-                        System.out.println("❌ Choix invalide. Veuillez entrer un nombre entre 0 et 13.");
+                        System.out.println(" Choix invalide. Veuillez entrer un nombre entre 0 et 13.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("❌ Veuillez entrer un nombre valide.");
+                System.out.println(" Veuillez entrer un nombre valide.");
             }
         }
     }
@@ -176,17 +184,17 @@ public class Main {
     // === GESTION DES FILMS ===
 
     private static void afficherTousLesFilms() {
-        System.out.println("\n🎬 === LISTE COMPLÈTE DES FILMS ===");
+        System.out.println("\n === LISTE COMPLÈTE DES FILMS ===");
         System.out.println(controleurFilm.exporterFilms());
     }
 
     private static void rechercherFilm() {
-        System.out.println("\n🔍 === RECHERCHE DE FILM ===");
+        System.out.println("\n === RECHERCHE DE FILM ===");
         System.out.println("1. Par titre");
         System.out.println("2. Par réalisateur");
         System.out.println("3. Par genre");
         System.out.println("4. Recherche avancée");
-        System.out.print("👉 Votre choix : ");
+        System.out.print(" Votre choix : ");
 
         try {
             int choix = Integer.parseInt(scanner.nextLine());
@@ -209,7 +217,7 @@ public class Main {
                     afficherResultatsRecherche(controleurFilm.rechercherParGenre(genre));
                     break;
                 case 4:
-                    System.out.println("\n🔍 === RECHERCHE AVANCÉE ===");
+                    System.out.println("\n === RECHERCHE AVANCÉE ===");
                     System.out.print("Titre (laisser vide pour ignorer) : ");
                     String titreAv = scanner.nextLine();
                     System.out.print("Réalisateur (laisser vide pour ignorer) : ");
@@ -227,18 +235,18 @@ public class Main {
                     ));
                     break;
                 default:
-                    System.out.println("❌ Choix invalide.");
+                    System.out.println(" Choix invalide.");
             }
         } catch (NumberFormatException e) {
-            System.out.println("❌ Entrée invalide.");
+            System.out.println(" Entrée invalide.");
         }
     }
 
     private static void afficherResultatsRecherche(java.util.List<Film> films) {
         if (films.isEmpty()) {
-            System.out.println("\n🔍 Aucun film trouvé.");
+            System.out.println("\n Aucun film trouvé.");
         } else {
-            System.out.println("\n🔍 " + films.size() + " film(s) trouvé(s) :");
+            System.out.println("\n " + films.size() + " film(s) trouvé(s) :");
             for (int i = 0; i < films.size(); i++) {
                 Film film = films.get(i);
                 System.out.printf("%d. %s\n", i + 1, film);
@@ -254,7 +262,7 @@ public class Main {
     }
 
     private static void ajouterNouveauFilm() {
-        System.out.println("\n➕ === AJOUT D'UN NOUVEAU FILM ===");
+        System.out.println("\n === AJOUT D'UN NOUVEAU FILM ===");
 
         System.out.print("Titre du film : ");
         String titre = scanner.nextLine();
@@ -274,24 +282,24 @@ public class Main {
         boolean succes = controleurFilm.ajouterFilm(titre, realisateur, duree, genre, description);
 
         if (succes) {
-            System.out.println("✅ Film ajouté avec succès !");
+            System.out.println(" Film ajouté avec succès ");
 
             // Notifier l'ajout
             controleurNotification.notifierNouveauFilm(titre, "ADMIN001");
         } else {
-            System.out.println("❌ Échec de l'ajout. Vérifiez les données.");
+            System.out.println(" Échec de l'ajout. Vérifiez les données.");
         }
     }
 
     private static void afficherSeances() {
-        System.out.println("\n📅 === SÉANCES DISPONIBLES ===");
+        System.out.println("\n === SÉANCES DISPONIBLES ===");
         controleurPrincipal.afficherSeances();
     }
 
     // === RÉSERVATIONS ET BILLETS ===
 
     private static void creerReservation() {
-        System.out.println("\n🎫 === CRÉATION D'UNE RÉSERVATION ===");
+        System.out.println("\n === CRÉATION D'UNE RÉSERVATION ===");
 
         // Pour simplifier, nous allons créer une réservation simple
         // Dans une version complète, on demanderait la séance, le nombre de places, etc.
@@ -324,24 +332,24 @@ public class Main {
             );
 
             if (reservation != null) {
-                System.out.println("✅ Réservation créée avec succès !");
+                System.out.println(" Réservation créée avec succès !");
                 System.out.println("N° Réservation : " + reservation.getId());
-                System.out.println("Prix total : " + reservation.getPrixTotal() + " €");
+                System.out.println("Prix total : " + reservation.getPrixTotal() + " DA");
 
                 // Notifier la création
                 ControleurReservation.NotificationManager notificationManager =
                         new ControleurReservation.NotificationManager();
                 notificationManager.notifierCreation(reservation);
             } else {
-                System.out.println("❌ Échec de la création de la réservation.");
+                System.out.println(" Échec de la création de la réservation.");
             }
         } catch (Exception e) {
-            System.out.println("❌ Erreur : " + e.getMessage());
+            System.out.println(" Erreur : " + e.getMessage());
         }
     }
 
     private static void afficherMesReservations() {
-        System.out.println("\n📋 === MES RÉSERVATIONS ===");
+        System.out.println("\n === MES RÉSERVATIONS ===");
 
         // Pour l'exemple, on va créer un utilisateur de test et afficher ses réservations
         Utilisateur utilisateurTest = new Utilisateur(
@@ -361,14 +369,14 @@ public class Main {
             System.out.println("Vous avez " + reservations.size() + " réservation(s) :");
             for (int i = 0; i < reservations.size(); i++) {
                 Reservation res = reservations.get(i);
-                System.out.printf("%d. Réservation #%s - %.2f € - %s\n",
+                System.out.printf("%d. Réservation #%s - %.2f DA - %s\n",
                         i + 1, res.getId(), res.getPrixTotal(), res.getStatut());
             }
         }
     }
 
     private static void menuPaiement() {
-        System.out.println("\n💳 === SYSTÈME DE PAIEMENT ===");
+        System.out.println("\n === SYSTÈME DE PAIEMENT ===");
 
         boolean retour = false;
         while (!retour) {
@@ -377,7 +385,7 @@ public class Main {
             System.out.println("3. Afficher l'historique des transactions");
             System.out.println("4. Tester le système de paiement");
             System.out.println("0. Retour au menu principal");
-            System.out.print("👉 Votre choix : ");
+            System.out.print(" Votre choix : ");
 
             try {
                 int choix = Integer.parseInt(scanner.nextLine());
@@ -399,16 +407,16 @@ public class Main {
                         retour = true;
                         break;
                     default:
-                        System.out.println("❌ Choix invalide.");
+                        System.out.println("Choix invalide.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("❌ Entrée invalide.");
+                System.out.println(" Entrée invalide.");
             }
         }
     }
 
     private static void effectuerPaiement() {
-        System.out.println("\n💳 === EFFECTUER UN PAIEMENT ===");
+        System.out.println("\n === EFFECTUER UN PAIEMENT ===");
 
         controleurPaiement.afficherStrategiesDisponibles();
 
@@ -421,7 +429,7 @@ public class Main {
             case 2: modePaiement = "PayPal"; break;
             case 3: modePaiement = "Espèces"; break;
             default:
-                System.out.println("❌ Mode invalide, carte de crédit sélectionnée par défaut.");
+                System.out.println(" Mode invalide, carte de crédit sélectionnée par défaut.");
                 modePaiement = "Carte de Crédit";
         }
 
@@ -445,7 +453,7 @@ public class Main {
     }
 
     private static void menuTarification() {
-        System.out.println("\n💰 === GESTION DES TARIFS ===");
+        System.out.println("\n === GESTION DES TARIFS ===");
 
         boolean retour = false;
         while (!retour) {
@@ -455,7 +463,7 @@ public class Main {
             System.out.println("4. Utiliser tarification de groupe");
             System.out.println("5. Appliquer un tarif à un billet");
             System.out.println("0. Retour au menu principal");
-            System.out.print("👉 Votre choix : ");
+            System.out.print(" Votre choix : ");
 
             try {
                 int choix = Integer.parseInt(scanner.nextLine());
@@ -480,16 +488,16 @@ public class Main {
                         retour = true;
                         break;
                     default:
-                        System.out.println("❌ Choix invalide.");
+                        System.out.println(" Choix invalide.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("❌ Entrée invalide.");
+                System.out.println("Entrée invalide.");
             }
         }
     }
 
     private static void appliquerTarificationTest() {
-        System.out.println("\n💰 === APPLICATION DE TARIFICATION ===");
+        System.out.println("\n === APPLICATION DE TARIFICATION ===");
 
         // Créer un billet de test
         SingleTicket ticket = new SingleTicket("Film Test", "A12", 15.0, "20:00");
@@ -499,14 +507,14 @@ public class Main {
         double prixFinal = controleurTarification.appliquerTarification(ticket, user);
 
         System.out.println("Billet : " + ticket.getDescription());
-        System.out.println("Prix de base : " + ticket.getPrice() + " €");
-        System.out.println("Prix final après tarification : " + prixFinal + " €");
+        System.out.println("Prix de base : " + ticket.getPrice() + "DA");
+        System.out.println("Prix final après tarification : " + prixFinal + " DA");
     }
 
     // === GESTION UTILISATEURS ===
 
     private static void menuUtilisateurs() {
-        System.out.println("\n👤 === GESTION DES UTILISATEURS ===");
+        System.out.println("\n === GESTION DES UTILISATEURS ===");
 
         boolean retour = false;
         while (!retour) {
@@ -514,7 +522,7 @@ public class Main {
             System.out.println("2. Afficher le profil courant");
             System.out.println("3. Tester le module utilisateur");
             System.out.println("0. Retour au menu principal");
-            System.out.print("👉 Votre choix : ");
+            System.out.print(" Votre choix : ");
 
             try {
                 int choix = Integer.parseInt(scanner.nextLine());
@@ -533,10 +541,10 @@ public class Main {
                         retour = true;
                         break;
                     default:
-                        System.out.println("❌ Choix invalide.");
+                        System.out.println(" Choix invalide.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("❌ Entrée invalide.");
+                System.out.println(" Entrée invalide.");
             }
         }
     }
@@ -544,7 +552,7 @@ public class Main {
     // === NOTIFICATIONS ===
 
     private static void menuNotifications() {
-        System.out.println("\n🔔 === GESTION DES NOTIFICATIONS ===");
+        System.out.println("\n === GESTION DES NOTIFICATIONS ===");
 
         // Créer la vue notification si elle n'existe pas
         if (vueNotification == null) {
@@ -565,51 +573,51 @@ public class Main {
     // === SYSTÈME ET ADMINISTRATION ===
 
     private static void afficherStatistiques() {
-        System.out.println("\n📊 === STATISTIQUES DU SYSTÈME ===");
+        System.out.println("\n === STATISTIQUES DU SYSTÈME ===");
 
         // Films
-        System.out.println("\n🎬 FILMS :");
+        System.out.println("\n FILMS :");
         System.out.println("  Nombre total : " + controleurFilm.getNombreFilms());
         System.out.println("  Durée moyenne : " + controleurFilm.getDureeMoyenne() + " min");
         System.out.println("  Genres disponibles : " + controleurFilm.getGenresDisponibles());
 
         // Réservations
-        System.out.println("\n🎟️  RÉSERVATIONS :");
+        System.out.println("\n  RÉSERVATIONS :");
         System.out.println("  Nombre total : " + controleurReservation.getNombreReservations());
 
         // Notifications
-        System.out.println("\n🔔 NOTIFICATIONS :");
+        System.out.println("\n NOTIFICATIONS :");
         System.out.println("  Non lues : " + getNombreNotificationsNonLues());
 
         // Utilisateurs
-        System.out.println("\n👤 UTILISATEURS :");
+        System.out.println("\n UTILISATEURS :");
         System.out.println("  Connecté : " + (controleurUtilisateur.estConnecte() ? "Oui" : "Non"));
 
-        System.out.println("\n✅ Système opérationnel !");
+        System.out.println("\n Système opérationnel !");
     }
 
     private static void testerTousModules() {
-        System.out.println("\n🧪 === TEST DE TOUS LES MODULES ===");
+        System.out.println("\n === TEST DE TOUS LES MODULES ===");
 
-        System.out.println("\n1. 🎬 Test module Films...");
+        System.out.println("\n1.  Test module Films...");
         testModuleFilms();
 
-        System.out.println("\n2. 👤 Test module Utilisateurs...");
+        System.out.println("\n2.  Test module Utilisateurs...");
         controleurUtilisateur.tester();
 
-        System.out.println("\n3. 💳 Test module Paiement...");
+        System.out.println("\n3.  Test module Paiement...");
         controleurPaiement.tester();
 
-        System.out.println("\n4. 🎟️  Test module Réservations...");
+        System.out.println("\n4.   Test module Réservations...");
         testModuleReservations();
 
-        System.out.println("\n5. 🔔 Test module Notifications...");
+        System.out.println("\n5.  Test module Notifications...");
         testModuleNotifications();
 
-        System.out.println("\n6. 💰 Test module Tarification...");
+        System.out.println("\n6.  Test module Tarification...");
         testModuleTarification();
 
-        System.out.println("\n✅ Tous les tests ont été exécutés avec succès !");
+        System.out.println("\n Tous les tests ont été exécutés avec succès ");
     }
 
     private static void testModuleFilms() {
@@ -617,7 +625,7 @@ public class Main {
         System.out.println("   Films récents : " + controleurFilm.getFilmsRecents(3).size());
         System.out.println("   Test de recherche : " +
                 controleurFilm.rechercherParTitre("Inception").size() + " résultat(s)");
-        System.out.println("   ✅ Module Films fonctionnel");
+        System.out.println("    Module Films fonctionnel");
     }
 
     private static void testModuleReservations() {
@@ -630,10 +638,10 @@ public class Main {
 
         if (reservation != null) {
             System.out.println("   Réservation créée : #" + reservation.getId());
-            System.out.println("   Prix total : " + reservation.getPrixTotal() + " €");
-            System.out.println("   ✅ Module Réservations fonctionnel");
+            System.out.println("   Prix total : " + reservation.getPrixTotal() + " DA");
+            System.out.println("    Module Réservations fonctionnel");
         } else {
-            System.out.println("   ❌ Échec de création de réservation");
+            System.out.println("    Échec de création de réservation");
         }
     }
 
@@ -652,7 +660,7 @@ public class Main {
         int total = controleurNotification.getNotificationsUtilisateur(utilisateurCourantId).size();
         System.out.println("   Notifications créées : 2");
         System.out.println("   Total notifications : " + total);
-        System.out.println("   ✅ Module Notifications fonctionnel");
+        System.out.println("    Module Notifications fonctionnel");
     }
 
     private static void testModuleTarification() {
@@ -668,14 +676,14 @@ public class Main {
         controleurTarification.utiliserTarificationEtudiante();
         double prixEtudiant = controleurTarification.appliquerTarification(ticket, user);
 
-        System.out.println("   Prix standard : " + prixStandard + " €");
-        System.out.println("   Prix étudiant : " + prixEtudiant + " €");
-        System.out.println("   Économie : " + (prixStandard - prixEtudiant) + " €");
-        System.out.println("   ✅ Module Tarification fonctionnel");
+        System.out.println("   Prix standard : " + prixStandard + " DA");
+        System.out.println("   Prix étudiant : " + prixEtudiant + " DA");
+        System.out.println("   Économie : " + (prixStandard - prixEtudiant) + " DA");
+        System.out.println("    Module Tarification fonctionnel");
     }
 
     private static void sauvegarderDonnees() {
-        System.out.println("\n💾 === SAUVEGARDE DES DONNÉES ===");
+        System.out.println("\n === SAUVEGARDE DES DONNÉES ===");
 
         // Sauvegarder les films
         String exportFilms = controleurFilm.exporterFilms();
@@ -684,14 +692,14 @@ public class Main {
         String exportNotifications = controleurNotification.exporterNotifications(utilisateurCourantId);
 
         // Afficher un résumé
-        System.out.println("📁 Données exportées :");
+        System.out.println(" Données exportées :");
         System.out.println("  • Films : " + controleurFilm.getNombreFilms() + " films");
         System.out.println("  • Notifications : " +
                 controleurNotification.getNotificationsUtilisateur(utilisateurCourantId).size() + " notifications");
         System.out.println("  • Réservations : " + controleurReservation.getNombreReservations() + " réservations");
 
         // Dans une version complète, on écrirait ces données dans des fichiers
-        System.out.println("\n⚠️  Fonctionnalité de sauvegarde fichier à implémenter.");
+        System.out.println("\n  Fonctionnalité de sauvegarde fichier à implémenter.");
         System.out.println("Les données sont actuellement en mémoire uniquement.");
     }
 
