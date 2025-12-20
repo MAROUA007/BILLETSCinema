@@ -382,4 +382,14 @@ public class ControleurFilm {
         System.out.println("\n6. Export des films:");
         System.out.println(controleur.exporterFilms());
     }
+
+    public void afficherFilms() {
+    }
+
+    public void rechercherEtAfficherFilms(String recherche) {
+    }
+
+    public void afficherStatistiques() {
+
+    }
 }

@@ -390,7 +390,7 @@ public class VuePrincipale {
                 "Client Test",
                 "test@cinema.com",
                 "password",
-                new Profil("P_TEST", "Standard", 0)
+                new Profil("P_TEST", "Standard")
         );
 
         System.out.println(" Client : " + utilisateurTest.getNom());
@@ -630,16 +630,16 @@ public class VuePrincipale {
         Profil profil;
         switch (choixProfil) {
             case 1:
-                profil = new Profil("P_STANDARD", "Standard", 0);
+                profil = new Profil("P_STANDARD", "Standard");
                 break;
             case 2:
-                profil = new Profil("P_ETUDIANT", "Étudiant", 20);
+                profil = new Profil("P_ETUDIANT", "Étudiant");
                 break;
             case 3:
-                profil = new Profil("P_GROUPE", "Groupe", 15);
+                profil = new Profil("P_GROUPE", "Groupe");
                 break;
             default:
-                profil = new Profil("P_STANDARD", "Standard", 0);
+                profil = new Profil("P_STANDARD", "Standard");
         }
 
         // Note: La méthode inscrire n'existe pas dans ControleurUtilisateur
@@ -703,7 +703,7 @@ public class VuePrincipale {
 
     private void testerModuleReservations() {
         Utilisateur userTest = new Utilisateur("TEST001", "Test User", "test@email.com",
-                "pass", new Profil("P_TEST", "Standard", 0));
+                "pass", new Profil("P_TEST", "Standard"));
 
         SingleTicket ticket = new SingleTicket("Film Test", "A1", 12.5, "18:00");
         Reservation reservation = controleurReservation.creerReservation(userTest, ticket);
@@ -732,7 +732,7 @@ public class VuePrincipale {
     private void testerModuleTarification() {
         SingleTicket ticket = new SingleTicket("Film Tarif", "B10", 20.0, "21:00");
         Utilisateur user = new Utilisateur("USER001", "Test", "test@email.com", "pass",
-                new Profil("P1", "Standard", 0));
+                new Profil("P1", "Standard"));
 
         controleurTarification.utiliserTarificationStandard();
         double prixStandard = controleurTarification.appliquerTarification(ticket, user);

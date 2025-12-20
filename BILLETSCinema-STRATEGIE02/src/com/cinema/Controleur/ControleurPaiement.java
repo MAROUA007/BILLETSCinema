@@ -4,7 +4,7 @@ import com.cinema.Modele.Utilisateur;
 import com.cinema.Singleton.UserManager;
 import com.cinema.Strategie.CashPayment;
 import com.cinema.Strategie.CreditCardPayment;
-import com.cinema.Strategie.PayPalPayment;
+import com.cinema.Strategie.CIBPayment;
 import com.cinema.Strategie.PaymentStrategy;
 
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ public class ControleurPaiement {
     private void initialiserStrategies() {
         // Ajouter toutes les stratégies de paiement
         strategiesDisponibles.add(new CreditCardPayment());
-        strategiesDisponibles.add(new PayPalPayment());
+        strategiesDisponibles.add(new CIBPayment());
         strategiesDisponibles.add(new CashPayment());
 
         // Par défaut, utiliser la carte de crédit

@@ -1,6 +1,8 @@
 package com.cinema.Controleur;
 
 import com.cinema.Modele.Notification;
+import com.cinema.Modele.Utilisateur;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -14,6 +16,12 @@ public class NotificationControleur {
     private List<Notification> notifications;
     private static NotificationControleur instance;
 
+    public void afficherNotificationsNonLues(Utilisateur utilisateurConnecte) {
+    }
+
+    public void afficherStatistiques() {
+    }
+
     // Types de notification
     public enum TypeNotification {
         INFO,
@@ -26,7 +34,7 @@ public class NotificationControleur {
     }
 
     // === CONSTRUCTEUR (Singleton) ===
-    private NotificationControleur() {
+    public NotificationControleur() {
         notifications = new ArrayList<>();
         initialiserNotificationsParDefaut();
     }

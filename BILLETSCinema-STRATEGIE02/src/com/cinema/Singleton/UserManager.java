@@ -42,9 +42,9 @@ public class UserManager {
     // === INITIALISATION ===
     private void initialiserDonneesExemple() {
         // Créer des profils
-        Profil standard = new Profil("P1", Profil.STANDARD, 0);
-        Profil etudiant = new Profil("P2", Profil.ETUDIANT, 30);
-        Profil groupe = new Profil("P3", Profil.GROUPE, 20);
+        Profil standard = new Profil("P1", Profil.STANDARD);
+        Profil etudiant = new Profil("P2", Profil.ETUDIANT);
+        Profil groupe = new Profil("P3", Profil.GROUPE);
 
         // Créer des utilisateurs
         utilisateurs.add(new Utilisateur("U1", "Ali Dupont", "ali@email.com", "pass123", standard));

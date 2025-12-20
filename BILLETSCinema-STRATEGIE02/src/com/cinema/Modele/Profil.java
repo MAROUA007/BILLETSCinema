@@ -17,7 +17,7 @@ public class Profil {
     private double reduction; // Pourcentage
 
     // === CONSTRUCTEUR ===
-    public Profil(String id, String type, double reduction) {
+    public Profil(String id, String type) {
         this.id = id;
         this.type = type;
         this.reduction = reduction;
